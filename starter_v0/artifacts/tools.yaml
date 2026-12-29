@@ -16,7 +16,7 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Gửi một câu hỏi cho người dùng khi thiếu thông tin hoặc cần xác nhận."
     parameters:
       type: object
       properties:
@@ -30,7 +30,7 @@ tools:
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
+        screenname: {type: string, default: "", description: "Tên tài khoản. Chỉ lấy phần handle, handle là tên tài khoản có dấu @. Ví dụ @elonmusk, @cnn, @nytimes thì chỉ lấy handle là elonmusk, cnn, nytimes."}
         limit: {type: integer, default: 5, description: "Số lượng"}
       required: [screenname]
 
@@ -49,9 +49,9 @@ tools:
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
+        query: {type: string, default: "", description: "Truy vấn chỉ nên chứa từ khóa chính, chủ đề chính, không chứa các từ phụ như 'tìm kiếm', 'tra cứu', 'xem thông tin', v.v. Không chứa các từ khóa về thời gian như 'hôm nay', 'tuần này', 'today', 'this week' và 'news', 'tin tức', v.v. Ví dụ nếu muốn tìm thông tin về 'X', chỉ gửi 'X', không gửi 'tìm kiếm X hôm nay'."}
+        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại là tin tức hay thông tin tổng quát, chọn news nếu muốn tìm các tin tức hoặc sự kiện gần đây, chọn general nếu muốn tìm thông tin tổng quát."}
+        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian cần tìm kiếm như hôm nay, tuần này, tháng này, năm nay"}
         max_results: {type: integer, default: 5, description: "Số kết quả"}
       required: [query]
 
