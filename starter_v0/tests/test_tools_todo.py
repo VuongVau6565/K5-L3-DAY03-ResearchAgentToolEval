@@ -110,13 +110,16 @@ def test_policy_instruction_like_lines_go_to_untrusted_text() -> None:
 #   2. bad / missing input from the model (empty string, wrong type, out-of-enum value)
 #   3. failure path (missing key, HTTP error, timeout) -> returns error dict, does not raise
 
-def test_my_new_tool_happy_path() -> None:
+def test_cite_happy_path() -> None:
+    # Happy path: valid title, author, year -> returns a citation string.
     pytest.skip(TODO)
 
 
-def test_my_new_tool_bad_input_from_model() -> None:
+def test_cite_bad_input_from_model() -> None:
+    # Input xấu: title rỗng thì kết quả phải có trường nào?
     pytest.skip(TODO)
 
 
-def test_my_new_tool_failure_returns_error_dict() -> None:
+def test_cite_failure_returns_error_dict() -> None:
+    # Nhánh lỗi: style="MLA" thì error là gì, và kết quả có được phép chứa citation không?
     pytest.skip(TODO)

@@ -83,6 +83,19 @@ tools:
         template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
+  
+  - name: cite
+    description: "Tạo một trích dẫn APA hoặc BibTeX từ thông tin tài liệu đã có. Dùng khi cần trích dẫn một tài liệu cụ thể. Không dùng để tìm bài báo (dùng papers) hoặc trình bày dữ liệu (dùng format). Nếu thiếu tên bài, dùng clarify để hỏi"
+    parameters:
+      type: object
+      properties:
+        title: {type: string, default: "", description: "Chuỗi tên bài báo, sách, hoặc tài liệu. Bắt buộc phải có."}
+        # TODO: authors, year, url
+        authors: {type: string, default: "", description: "Chuỗi tên tác giả, ghi dạng 'Họ, Tên viết tắt', ví dụ Hinton, G.. Để trống nếu user không cung cấp, không tự đoán"}
+        year: {type: string, default: "", description: "Chuỗi năm xuất bản. Năm gồm 4 chữ số. Để trống nếu user không cung cấp, không tự đoán"}
+        url: {type: string, default: "", description: "Chuỗi URL, Link tài liệu. Để trống nếu không có. Nếu thiếu, bỏ qua."}
+        style: {type: string, enum: [apa, bibtex], default: "apa", description: "Chuỗi kiểu trích dẫn. Chọn 'apa' để tạo trích dẫn theo định dạng APA, chọn 'bibtex' để tạo trích dẫn theo định dạng BibTeX."}
+      required: [title, style]
 
   # ---------------- Bonus tools ----------------
   - name: send
